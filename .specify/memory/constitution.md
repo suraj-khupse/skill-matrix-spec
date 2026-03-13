@@ -1,50 +1,73 @@
-# [PROJECT_NAME] Constitution
+<!--
+Sync Impact Report:
+Version change: none → 1.0.0
+Modified principles: Added I-XVI (Skill Taxonomy Structure through Audit Logs for Skill Changes)
+Added sections: Security and Compliance Requirements, Development and Operational Guidelines
+Removed sections: none
+Templates requiring updates: plan-template.md (✅ updated), spec-template.md (✅ updated), tasks-template.md (⚠ pending)
+Follow-up TODOs: none
+-->
+# Skill Matrix Constitution
 <!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Skill Taxonomy Structure
+The skill taxonomy MUST follow a hierarchical structure of category → subcategory → skill. This ensures consistent organization and easy navigation. Rationale: Standardization allows for scalable and maintainable skill classification.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Standardized Proficiency Framework
+Proficiency levels MUST be standardized across all skills, using defined scales (e.g., Beginner, Intermediate, Expert). Rationale: Uniformity enables fair comparisons and career progression planning.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Data Validation Rules
+All data entries MUST undergo validation to ensure accuracy and completeness. Rationale: Prevents errors and maintains data quality.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Role-Based Access Control
+Access to skill data MUST be controlled based on user roles, limiting modifications to authorized personnel. Rationale: Protects sensitive information and prevents unauthorized changes.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Certification Upload Constraints
+Certification uploads MUST adhere to file type, size, and format constraints. Rationale: Ensures compatibility and security.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### VI. Data Integrity Requirements
+Data integrity MUST be maintained through checks and balances, such as checksums or referential integrity. Rationale: Guarantees reliability of skill data.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### VII. Auditability Requirements
+All changes to skill data MUST be auditable, with logs of who, what, when. Rationale: Enables accountability and troubleshooting.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### VIII. System Security Expectations
+The system MUST implement security measures like encryption, authentication, and secure protocols. Rationale: Protects against breaches and ensures compliance.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### IX. Skill Level Standardization
+Skill levels MUST be standardized and consistently applied. Rationale: Allows for objective assessment.
+
+### X. Mandatory Manager Validation for Approved Skills
+Approved skills MUST require validation from a manager. Rationale: Ensures credibility and prevents self-approval.
+
+### XI. No Duplicate Skill Entries
+Duplicate skill entries MUST be prohibited. Rationale: Maintains uniqueness and avoids confusion.
+
+### XII. Certification Proof Requirement
+Certifications MUST require proof of validity. Rationale: Verifies authenticity.
+
+### XIII. Role-Based Permissions
+Permissions MUST be assigned based on roles. Rationale: Enforces access control.
+
+### XIV. Data Consistency Across Services
+Data MUST remain consistent across all services and integrations. Rationale: Prevents discrepancies.
+
+### XV. Compliance with Company Security Standards
+The system MUST comply with company security standards. Rationale: Ensures legal and organizational compliance.
+
+### XVI. Audit Logs for Skill Changes
+Audit logs MUST be maintained for all skill changes. Rationale: Provides traceability.
+
+## Security and Compliance Requirements
+All implementations must adhere to the principles outlined above, ensuring robust security, data integrity, and compliance with organizational standards. Regular audits and reviews are required to maintain adherence.
+
+## Development and Operational Guidelines
+Code reviews must verify compliance with all principles. Testing suites must include validation of data rules, access controls, and auditability. Operational procedures must include backup and recovery plans aligned with data integrity requirements.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+Constitution supersedes all other practices; Amendments require documentation, approval, and migration plan. All PRs/reviews must verify compliance; Use guidance files for runtime development.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
+**Version**: 1.0.0 | **Ratified**: 2026-03-13 | **Last Amended**: 2026-03-13
 <!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->

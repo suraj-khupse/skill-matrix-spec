@@ -100,6 +100,25 @@
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
 
+## Constitution Compliance
+
+- [ ] Skill taxonomy follows category → subcategory → skill structure.
+- [ ] Standardized proficiency framework implemented.
+- [ ] Data validation rules included.
+- [ ] Role-based access control enforced.
+- [ ] Certification upload constraints defined.
+- [ ] Data integrity requirements met.
+- [ ] Auditability ensured.
+- [ ] System security expectations satisfied.
+- [ ] Skill levels standardized.
+- [ ] Manager validation required for approved skills.
+- [ ] No duplicate skill entries allowed.
+- [ ] Certification proof required.
+- [ ] Role-based permissions assigned.
+- [ ] Data consistency across services maintained.
+- [ ] Compliance with company security standards.
+- [ ] Audit logs for skill changes maintained.
+
 ## Success Criteria *(mandatory)*
 
 <!--

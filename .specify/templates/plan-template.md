@@ -31,7 +31,22 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Verify skill taxonomy follows category → subcategory → skill structure.
+- Ensure standardized proficiency framework is used.
+- Include data validation rules in design.
+- Implement role-based access control.
+- Define certification upload constraints.
+- Maintain data integrity requirements.
+- Ensure auditability of all changes.
+- Meet system security expectations.
+- Standardize skill levels.
+- Require manager validation for approved skills.
+- Prevent duplicate skill entries.
+- Require certification proof.
+- Assign role-based permissions.
+- Ensure data consistency across services.
+- Comply with company security standards.
+- Maintain audit logs for skill changes.
 
 ## Project Structure
 
