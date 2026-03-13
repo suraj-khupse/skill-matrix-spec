@@ -14,6 +14,8 @@
 #   -PathsOnly          Only output path variables (no validation)
 #   -Help, -h           Show help message
 
+
+
 [CmdletBinding()]
 param(
     [switch]$Json,
