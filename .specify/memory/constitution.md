@@ -1,14 +1,18 @@
 <!--
   Sync Impact Report
-  Version change: 1.0.0 → 1.1.0
-  Modified principles: None renamed; I–V expanded with explicit problem-statement alignment
-  Added sections: Design Scope (Problem Alignment)
+  Version change: 1.1.0 → 1.1.1
+  Modified principles: None
+  Added sections: Problem Statement (explicit context)
   Removed sections: None
-  Templates: plan-template.md ✅ (Constitution Check aligns); spec-template.md ✅ (no new mandatory sections); tasks-template.md ✅ (task types compatible); .cursor/commands/speckit.constitution.md ✅ (no outdated references)
+  Templates: plan-template.md ✅; spec-template.md ✅; tasks-template.md ✅; .cursor/commands ✅
   Follow-up TODOs: None
 -->
 
 # Skill Matrix Module Constitution
+
+## Problem Statement
+
+The organization uses **In Time Pro (ITP)** as its internal workforce management platform. ITP does not currently provide a structured way to capture and track employee skills. This constitution governs the design of a **Skill Matrix module** integrated into ITP so that employees, managers, and leadership can maintain and view employee capabilities across the organization. The module MUST define how it functions, what information it captures, and how it supports workforce visibility, project allocation, and employee development. Specs and plans MUST serve as the solution proposal and walkthrough for design, workflow, and value of the module.
 
 ## Design Scope (Problem Alignment)
 
@@ -79,4 +83,4 @@ Success of the Skill Matrix module MUST be evaluated against defined metrics: sk
 - **Compliance**: All PRs and reviews MUST verify that specs, plans, and implementation comply with the principles; violations MUST be flagged and addressed (e.g. via spec/plan change or constitution amendment).
 - **Complexity**: Any deviation or added complexity (e.g. new integration, new role) MUST be justified and reflected in the Constitution Check or Complexity Tracking where applicable.
 
-**Version**: 1.1.0 | **Ratified**: 2025-03-12 | **Last Amended**: 2025-03-12
+**Version**: 1.1.1 | **Ratified**: 2025-03-12 | **Last Amended**: 2025-03-12
