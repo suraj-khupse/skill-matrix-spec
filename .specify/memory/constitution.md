@@ -1,50 +1,82 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+  Sync Impact Report
+  Version change: 1.0.0 → 1.1.0
+  Modified principles: None renamed; I–V expanded with explicit problem-statement alignment
+  Added sections: Design Scope (Problem Alignment)
+  Removed sections: None
+  Templates: plan-template.md ✅ (Constitution Check aligns); spec-template.md ✅ (no new mandatory sections); tasks-template.md ✅ (task types compatible); .cursor/commands/speckit.constitution.md ✅ (no outdated references)
+  Follow-up TODOs: None
+-->
+
+# Skill Matrix Module Constitution
+
+## Design Scope (Problem Alignment)
+
+This constitution governs the Skill Matrix module designed to address the following areas. All specs, plans, and implementations MUST align with the Core Principles and constraints below.
+
+| Area | Governed By |
+|------|-------------|
+| 1. Module Objective (purpose, employee development, project allocation, capability mapping) | I, III, V |
+| 2. Skill Structure (Categories, Sub-Categories, Skill Names, Definitions) | I |
+| 3. Skill Levels / Proficiency Framework (Beginner, Intermediate, Advanced, Expert) | I |
+| 4. Skill Rating Mechanism (self, manager, peer, system-generated) | II |
+| 5. Skill Assessment Methods (assessments, certifications, project experience, periodic evaluations) | II |
+| 6. Employee Skill Profile (add/update skills, upload certifications, track progress, view proficiency) | III |
+| 7. Manager / Admin Controls (validate skills, approve certs, edit framework, team distribution) | III |
+| 8. Reporting & Insights (gap analysis, team capability, project matching, heatmaps) | V |
+| 9. Integration with Existing Modules (profiles, project allocation, performance, L&D) | IV |
+| 10. User Experience & Workflow (navigation, update workflow, notifications) | III, Development Workflow |
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Structured Skill Hierarchy
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Skills MUST be organized as **Category → SubCategory → Skill → Definition**. A single, organization-wide skill framework MUST define categories (e.g. Development, QA, Cloud, Communication), subcategories (e.g. Frontend, Backend, Databases), and skills with clear definitions. Proficiency levels MUST be standardized as **Beginner**, **Intermediate**, **Advanced**, and **Expert**, with criteria or descriptions for each level, and applied consistently across all skills.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Rationale**: Consistent structure enables capture, reporting, gap analysis, and project matching. Ad-hoc or flat skill lists undermine workforce visibility and automation.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Multi-Source Validation
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+Skill levels MUST be supportable by at least one of: **Self-Assessment**, **Manager Validation**, **Peer Validation**, or **System-Generated Rating**. Evidence and assessment methods SHOULD include technical assessments, certification uploads, project experience tagging, and periodic evaluations. The system MUST record who validated (or assessed) and by which method.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: Multi-source validation increases credibility of capability data and supports auditability and fairness in staffing and development decisions.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Role-Based Access and Capabilities
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Capabilities MUST be scoped by role: **Employees** add/update skills, upload certifications, and track growth; **Managers** validate employee skills, approve certifications, and view team capability distribution; **HR/Admin** and **Leadership** have access to reporting, dashboards, and (where appropriate) skill framework editing. Access to view or change skill data MUST align with these role boundaries. User experience and workflows (navigation, skill update flow, notifications or reminders) MUST support these roles without exposing data beyond permissions.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Rationale**: Clear role boundaries ensure accountability, privacy, and correct use of the module for staffing and development.
+
+### IV. Integration with In Time Pro (ITP)
+
+The Skill Matrix module MUST integrate with the existing workforce management platform (In Time Pro). Integration points MUST include: **Employee Profile Module**, **Project Allocation System**, **Performance Review System**, and **Learning & Development Programs**. Skill data MUST be available to these systems as defined by contracts; the module MUST NOT duplicate employee identity or org structure where ITP already provides it.
+
+**Rationale**: Integration ensures a single source of truth, supports project allocation and development workflows, and avoids siloed skill data.
+
+### V. Measurable Outcomes
+
+Success of the Skill Matrix module MUST be evaluated against defined metrics: skill coverage across the organization, time-to-staff for projects, reduction in identified skill gaps, and improved workforce visibility. Reporting and insights MUST support **skill gap analysis**, **team capability reports**, **project skill matching**, and **organization skill heatmaps**. Specifications and plans MUST reference these success criteria; implementation SHOULD enable measurement and reporting that supports them.
+
+**Rationale**: Measurable outcomes justify the module and guide prioritization and continuous improvement.
+
+## Integration & Data Constraints
+
+- **ITP as host**: The Skill Matrix is a module within In Time Pro; authentication, authorization, and employee/org data SHOULD be delegated to ITP where applicable.
+- **Skill framework ownership**: Who may create or edit categories, subcategories, and skill definitions (e.g. HR/Admin only) MUST be defined and enforced.
+- **Data retention and privacy**: Employee skill and certification data MUST be treated as sensitive; retention and access MUST comply with organizational and regulatory policies.
+- **Contracts**: Integrations with Project Allocation, Performance Review, and L&D MUST be specified (e.g. APIs or events) so that skill data can be consumed without tight coupling.
+
+## Development Workflow
+
+- **Spec-driven**: Features MUST be specified (e.g. via `/specs/[###-feature-name]/spec.md`) with user scenarios, requirements, and success criteria before implementation planning.
+- **Constitution Check**: Plans MUST include a Constitution Check that verifies alignment with these principles; violations MUST be justified or resolved before Phase 0 research and re-checked after Phase 1 design.
+- **User story priorities**: Implementation MUST respect prioritized, independently testable user stories (e.g. P1 → P2 → P3) so that each story delivers value and can be validated on its own.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution supersedes ad-hoc practices for the Skill Matrix module; all specs, plans, and tasks MUST align with it.
+- **Amendments**: Changes require documentation, version bump (semantic: MAJOR = incompatible principle changes, MINOR = new principle/section or materially expanded guidance, PATCH = clarifications/typos), and update of dependent templates and commands as needed.
+- **Compliance**: All PRs and reviews MUST verify that specs, plans, and implementation comply with the principles; violations MUST be flagged and addressed (e.g. via spec/plan change or constitution amendment).
+- **Complexity**: Any deviation or added complexity (e.g. new integration, new role) MUST be justified and reflected in the Constitution Check or Complexity Tracking where applicable.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.1.0 | **Ratified**: 2025-03-12 | **Last Amended**: 2025-03-12
