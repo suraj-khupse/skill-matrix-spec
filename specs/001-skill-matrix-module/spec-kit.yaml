@@ -1,0 +1,255 @@
+# Spec-Kit Specification: Skill Matrix Module (YAML)
+# Use for generating architecture, API contracts, and documentation.
+# Source: spec.md (canonical specification)
+
+spec_version: "1.0"
+feature:
+  name: Skill Matrix Module
+  branch: 001-skill-matrix-module
+  status: Draft
+  platform: In Time Pro (ITP)
+
+module_objective:
+  purpose: Centralized capture, maintenance, and use of employee capability data within ITP
+  goals:
+    - workforce_visibility: Single view of who has which skills and at what level
+    - project_allocation: Match project needs to available skills; reduce skill mismatch
+    - capability_mapping: Structured skill framework comparable across teams and roles
+    - employee_development: Track skills and certifications; support gap identification and L&D
+
+actors:
+  - role: Employee
+    description: Individual contributor; owns their skill profile
+    capabilities:
+      - add_update_skills
+      - set_proficiency
+      - upload_certifications
+      - view_own_progress
+  - role: Manager
+    description: Has direct reports; responsible for team capability
+    capabilities:
+      - validate_approve_employee_skills
+      - approve_certifications
+      - view_team_distribution
+      - run_gap_analysis
+  - role: HR Admin
+    description: Configures framework and permissions
+    capabilities:
+      - manage_skill_categories
+      - manage_subcategories
+      - define_skill_framework
+      - manage_permissions
+  - role: Leadership
+    description: Executive or cross-org view
+    capabilities:
+      - view_org_reports
+      - view_skill_heatmaps
+      - view_gap_analysis
+      - view_capability_summaries
+
+skill_structure:
+  hierarchy:
+    - level: Category
+      description: Top-level domain
+      examples: [Development, QA, Cloud, Communication]
+    - level: Subcategory
+      description: Area within a category
+      examples: [Frontend, Backend, Database, Automation]
+    - level: Skill
+      description: Concrete technology or capability
+      examples: [React, NodeJS, SQL, AWS, Selenium]
+  rules:
+    - every_skill_belongs_to_one_subcategory
+    - every_subcategory_belongs_to_one_category
+    - employees_select_from_framework_only
+    - framework_supports_display_order_and_deprecated_flags
+
+proficiency_framework:
+  levels:
+    Beginner:
+      criteria: Basic understanding; simple tasks with guidance; limited independent application
+    Intermediate:
+      criteria: Work independently on routine tasks; apply in known contexts; may need support for complex
+    Advanced:
+      criteria: Experienced across projects; handle complex and novel situations; guide others
+    Expert:
+      criteria: Subject matter authority; drive standards/design/strategy; train or mentor others
+  rules:
+    - only_four_levels_valid
+    - same_scale_applies_to_all_skills
+    - criteria_visible_to_users
+
+skill_rating_mechanism:
+  sources:
+    - id: self_assessment
+      who: Employee
+      description: Employee sets or updates own level
+    - id: manager_assessment
+      who: Manager
+      description: Manager sets or confirms level
+    - id: peer_validation
+      who: Peer
+      description: Colleague confirms or suggests level
+    - id: system_generated
+      who: System
+      description: Derived from project experience, certifications, assessments
+  rules:
+    - at_least_one_source_per_skill_entry
+    - record_mechanism_and_performer
+    - manager_approval_requires_explicit_action
+
+skill_assessment_methods:
+  - method: technical_assessments
+    description: Quizzes, tests, practical evaluations; results may suggest or lock level
+  - method: certification_uploads
+    description: Employee uploads certificate; link to skill as evidence
+    constraints: valid_document_required; PDF_JPG_PNG; max_5MB
+  - method: project_experience_tagging
+    description: Projects tagged with skills; participation contributes to rating
+  - method: periodic_evaluation
+    description: Scheduled reviews; levels confirmed or updated and recorded
+
+employee_skill_profile:
+  actions:
+    - add_skills: Select from framework; set level; optional evidence
+    - update_skill_levels: Change proficiency; optional history
+    - upload_certifications: Attach documents; link to skills
+    - view_skill_progress: Current skills, levels, certification status, timeline
+  constraints:
+    - no_duplicate_employee_skill_pairs
+    - role_based_access_own_data_only
+
+manager_admin_controls:
+  manager:
+    - approve_or_reject_skills
+    - modify_skill_levels_with_record
+    - track_team_skill_distribution
+  admin:
+    - manage_categories_and_subcategories
+    - define_skill_framework
+    - manage_permissions
+
+reporting_insights:
+  - id: skill_gap_analysis
+    purpose: Required vs available skills; highlight shortages and surpluses
+  - id: team_capability_reports
+    purpose: Skill distribution, levels, validation status by team/org
+  - id: project_skill_matching
+    purpose: Match project requirements to employees by skill and level
+  - id: organization_skill_heatmap
+    purpose: Coverage and density across organization
+  rules:
+    - respect_role_based_access
+    - data_from_same_framework_and_scale
+
+integration:
+  itp_modules:
+    employee_profiles: Use identity and org from ITP; link skill profile to employee record
+    project_allocation: Consume or expose skill data for staffing
+    performance_review: Optional feed of skill progression into review context
+    learning_development: Use gap and capability data for L&D; optional link of outcomes
+  rules:
+    - specify_via_contracts_apis_or_events
+    - no_duplication_of_employee_or_org_data
+    - store_only_references_employee_id_and_skill_data
+
+user_workflows:
+  employee_skill_update:
+    steps:
+      - Open Skill Matrix / My Skill Profile
+      - Add or edit skill (category, subcategory, skill, level, optional evidence)
+      - Submit; system validates and saves
+      - Optional manager notification for validation
+  manager_approval:
+    steps:
+      - See pending validations for direct reports
+      - Review and approve or reject; optionally adjust level
+      - System records approver, timestamp, outcome
+  skill_verification:
+    triggers: manager_approval, peer_validation, system_rule
+    outcome: verification method and performer recorded; skill marked validated when accepted
+
+notifications:
+  - type: skill_update_reminders
+    trigger: Periodic or when profile stale
+    recipient: Employee
+  - type: manager_approvals
+    trigger: Employee submits skill or certification for validation
+    recipient: Manager
+  - type: certification_expiry
+    trigger: Expiry date nearing or past
+    recipient: Employee, optionally Manager
+  - type: skill_gap_alerts
+    trigger: Defined gap detected or exceeds threshold
+    recipient: Manager, Leadership
+  rules:
+    - role_appropriate_content
+    - no_data_beyond_recipient_permissions
+    - configurable_opt_out_or_frequency
+
+requirements:
+  functional:
+    - id: FR-001
+      text: Organize skills as Category → SubCategory → Skill with definitions
+    - id: FR-002
+      text: Support proficiency levels Beginner, Intermediate, Advanced, Expert
+    - id: FR-003
+      text: Support at least one of self/manager/peer/system rating per skill level
+    - id: FR-004
+      text: Record who validated and by which method
+    - id: FR-005
+      text: Role-based capabilities for Employee, Manager, HR Admin, Leadership
+    - id: FR-006
+      text: Integrate with ITP; no duplication of employee/org data
+    - id: FR-007
+      text: Provide skill gap analysis, team capability dashboard, org heatmap
+    - id: FR-008
+      text: Restrict framework editing to HR Admin
+    - id: FR-009
+      text: Certifications require valid document; PDF/JPG/PNG; size limit e.g. 5MB
+    - id: FR-010
+      text: No duplicate skill entries per employee-skill pair
+    - id: FR-011
+      text: Support configurable notifications for listed types
+
+  entities:
+    - name: Category
+      purpose: Top-level skill grouping
+    - name: SubCategory
+      purpose: Grouping under Category
+    - name: Skill
+      purpose: Leaf in framework with name and definition
+    - name: EmployeeSkill
+      purpose: Employee proficiency for a skill (level, validation, evidence)
+    - name: Certification
+      purpose: Uploaded document linked to employee and optionally skill
+    - name: Employee
+      purpose: Reference from ITP; owns EmployeeSkills and Certifications
+
+success_criteria:
+  - id: SC-001
+    text: Skill coverage across organization is measurable
+  - id: SC-002
+    text: Time to staff projects using skill data is reduced vs baseline
+  - id: SC-003
+    text: Skill gaps visible and actionable for L&D and staffing
+  - id: SC-004
+    text: Workforce capability visible via dashboards and heatmaps
+  - id: SC-005
+    text: Employees can add or update a skill in under three minutes
+  - id: SC-006
+    text: Manager validation status recorded per skill entry where required
+
+user_stories:
+  - id: US1
+    title: Employee Adds and Updates Own Skills
+    priority: P1
+  - id: US2
+    title: Manager Validates Employee Skills
+    priority: P2
+  - id: US3
+    title: View Reports and Skill Gaps
+    priority: P3
+  - id: US4
+    title: Certifications and Evidence
+    priority: P4

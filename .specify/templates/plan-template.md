@@ -44,7 +44,12 @@ specs/[###-feature]/
 ├── data-model.md        # Phase 1 output (/speckit.plan command)
 ├── quickstart.md        # Phase 1 output (/speckit.plan command)
 ├── contracts/           # Phase 1 output (/speckit.plan command)
-└── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
+├── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
+├── brd.md               # Business Requirement Document (when governed by constitution)
+├── frd.md               # Functional Requirement Document
+├── workflow.md          # Workflows
+├── non-negotiables.md   # Critical business rules
+└── user-stories.md      # Canonical user stories (spec.md holds prioritized scenarios)
 ```
 
 ### Source Code (repository root)
